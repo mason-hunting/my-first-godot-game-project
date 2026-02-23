@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dku86x4mdv05a"]
+
+[ext_resource type="PackedScene" uid="uid://d2uu7587rxv5v" path="res://Scenes/player.tscn" id="1_r48yj"]
+[ext_resource type="PackedScene" uid="uid://dpdnsd1k3woab" path="res://Meshes/test_level.glb" id="2_r48yj"]
+[ext_resource type="AudioStream" uid="uid://v5jgooain61v" path="res://Audio/Music/temple.mp3" id="3_5ogh5"]
+[ext_resource type="Script" uid="uid://box5nc1704yc6" path="res://Scripts/worldsound.gd" id="3_iceld"]
+[ext_resource type="AudioStream" uid="uid://d0t3o8eotvu7k" path="res://Audio/Footsteps/stone_steps_sounds.tres" id="4_7pwkw"]
+[ext_resource type="AudioStream" uid="uid://db47u6gxsfbpx" path="res://Audio/Footsteps/snow_steps_sounds.tres" id="5_5bn4p"]
+[ext_resource type="AudioStream" uid="uid://bienv72348w30" path="res://Audio/Footsteps/wood_steps_sounds.tres" id="5_7pwkw"]
+[ext_resource type="AudioStream" uid="uid://chakecvlliqrd" path="res://Audio/Footsteps/dirt_steps_sounds.tres" id="6_qmsyr"]
+[ext_resource type="AudioStream" uid="uid://d17q7yu7e2vhg" path="res://Audio/Footsteps/grass_steps_sounds.tres" id="7_knwj7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bk35t"]
+sky_top_color = Color(0.519166, 0.7288272, 0.84239906, 1)
+sky_horizon_color = Color(1.4230812, 1.4513893, 1.4266052, 1)
+ground_bottom_color = Color(0.7314718, 0.63504297, 0.42233512, 1)
+ground_horizon_color = Color(1.4230812, 1.4513893, 1.4266052, 1)
+
+[sub_resource type="Sky" id="Sky_3bxa3"]
+sky_material = SubResource("ProceduralSkyMaterial_bk35t")
+
+[sub_resource type="Environment" id="Environment_r48yj"]
+background_mode = 2
+sky = SubResource("Sky_3bxa3")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=1695673483]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=247858045]
+environment = SubResource("Environment_r48yj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=447665878]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1730686291 instance=ExtResource("1_r48yj")]
+speed = 10.0
+
+[node name="test_level" parent="." unique_id=512074251 instance=ExtResource("2_r48yj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02351582, -0.041080475, 0.02093649)
+
+[node name="StaticBody3D" parent="test_level/level" parent_id_path=PackedInt32Array(512074251, 804277908) index="0" unique_id=26847034]
+script = ExtResource("3_iceld")
+footstep_sounds = ExtResource("4_7pwkw")
+
+[node name="StaticBody3D" parent="test_level/wood" parent_id_path=PackedInt32Array(512074251, 2078202958) index="0" unique_id=1640699466]
+script = ExtResource("3_iceld")
+footstep_sounds = ExtResource("5_7pwkw")
+
+[node name="StaticBody3D" parent="test_level/snow" parent_id_path=PackedInt32Array(512074251, 1008014604) index="0" unique_id=357737666]
+script = ExtResource("3_iceld")
+footstep_sounds = ExtResource("5_5bn4p")
+
+[node name="StaticBody3D" parent="test_level/grass" parent_id_path=PackedInt32Array(512074251, 1064449414) index="0" unique_id=1261067341]
+script = ExtResource("3_iceld")
+footstep_sounds = ExtResource("6_qmsyr")
+
+[node name="StaticBody3D" parent="test_level/dirt" parent_id_path=PackedInt32Array(512074251, 9949102) index="0" unique_id=474481595]
+script = ExtResource("3_iceld")
+footstep_sounds = ExtResource("7_knwj7")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=113385986]
+stream = ExtResource("3_5ogh5")
+autoplay = true
+bus = &"Music"
+
+[editable path="test_level"]

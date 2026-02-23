@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d17q7yu7e2vhg"]
+
+[ext_resource type="AudioStream" uid="uid://buyer0nb2urqg" path="res://Audio/Footsteps/grass_step_1.wav" id="1_ijiei"]
+[ext_resource type="AudioStream" uid="uid://dyxaatjbl8qbx" path="res://Audio/Footsteps/grass_step_2.wav" id="2_hbglf"]
+[ext_resource type="AudioStream" uid="uid://d4gufndj7omuw" path="res://Audio/Footsteps/grass_step_3.wav" id="3_do44y"]
+[ext_resource type="AudioStream" uid="uid://c0ccgtqrvjkvr" path="res://Audio/Footsteps/grass_step_4.wav" id="4_hvvcc"]
+
+[resource]
+random_pitch = 1.0717734
+random_volume_offset_db = 0.1
+streams_count = 4
+stream_0/stream = ExtResource("1_ijiei")
+stream_1/stream = ExtResource("2_hbglf")
+stream_2/stream = ExtResource("3_do44y")
+stream_3/stream = ExtResource("4_hvvcc")
